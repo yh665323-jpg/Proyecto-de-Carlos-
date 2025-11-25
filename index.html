@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeFit - Tu Entrenador en Casa</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS (ESTILOS) --- */
+        :root {
+            --naranja: #F05F06;
+            --negro: #0a0a0a;
+            --gris-fondo: #121212;
+            --gris-card: #1E1E1E;
+            --blanco: #ffffff;
+            --texto-gris: #b0b0b0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--negro);
+            color: var(--blanco);
+            overflow-x: hidden;
+        }
+
+        /* Tipografía */
+        h1, h2, h3, .card-title, .btn { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        /* Header */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px; position: absolute; width: 100%; top: 0; z-index: 10;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+        }
+        .logo { font-size: 28px; font-weight: 700; color: white; letter-spacing: 2px; }
+        .logo span { color: var(--naranja); }
+        
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { text-decoration: none; color: #ddd; font-weight: 600; transition: 0.3s; font-size: 14px; }
+        nav a:hover { color: var(--naranja); }
+        .menu-box { width: 40px; height: 40px; background: var(--naranja); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; border-radius: 4px; }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            /* IMAGEN DE FONDO */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; padding-left: 10%; position: relative;
+        }
+        .hero h1 { font-size: 4rem; line-height: 1; margin-bottom: 15px; letter-spacing: 2px; }
+        .hero p { color: var(--naranja); font-size: 1.5rem; margin-bottom: 25px; font-weight: 300; }
+        
+        /* Botones Generales */
+        .btn {
+            padding: 12px 30px; border: 2px solid var(--naranja); 
+            background: var(--naranja); color: white; text-decoration: none;
+            cursor: pointer; font-weight: 600; transition: 0.3s; display: inline-block;
+            letter-spacing: 1px;
+        }
+        .btn:hover { background: transparent; color: var(--naranja); }
+
+        /* --- SECCIONES DE GRID --- */
+        .section-container {
+            padding: 80px 10%;
+            background-color: var(--gris-fondo);
+        }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { color: var(--naranja); font-size: 2.5rem; margin-bottom: 10px; }
+        .section-header p { color: var(--texto-gris); font-size: 1.1rem; }
+
+        /* Grid Layout Responsivo */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjetas (Cards) */
+        .card {
+            background-color: var(--gris-card);
+            border-bottom: 4px solid var(--naranja);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-7px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+
+        .card-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            filter: brightness(0.85);
+            transition: 0.3s;
+        }
+        .card:hover .card-img { filter: brightness(1); }
+
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-title { font-size: 1.4rem; margin-bottom: 10px; color: white; }
+        .card-desc { color: var(--texto-gris); font-size: 0.95rem; margin-bottom: 25px; line-height: 1.5; flex-grow: 1; }
+        
+        .card-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid #555;
+            color: white;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: 0.3s;
+            letter-spacing: 1px;
+            font-family: 'Oswald', sans-serif;
+        }
+        .card-btn:hover { background: var(--naranja); border-color: var(--naranja); color: white; }
+
+        /* --- VENTANA EMERGENTE (MODAL) --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 1000;
+            display: none;
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: #1a1a1a;
+            width: 90%; max-width: 600px;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--naranja);
+            position: relative;
+            max-height: 85vh; overflow-y: auto;
+            box-shadow: 0 0 30px rgba(240, 95, 6, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn { from {transform: translateY(30px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+
+        .close-btn {
+            position: absolute; top: 15px; right: 20px;
+            font-size: 35px; cursor: pointer; color: #666; transition: 0.2s;
+        }
+        .close-btn:hover { color: var(--naranja); }
+
+        .modal-body h3 { color: var(--naranja); font-size: 2.2rem; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .modal-body ul { margin-left: 20px; margin-bottom: 25px; line-height: 1.8; color: #ddd; }
+        .modal-body li { margin-bottom: 8px; }
+        .modal-body .note { background: #2a2a2a; padding: 15px; font-size: 0.9rem; color: #bbb; border-left: 4px solid var(--naranja); border-radius: 0 4px 4px 0; }
+
+        /* Footer */
+        footer { background: black; padding: 40px 20px; text-align: center; color: #666; border-top: 1px solid #222; }
+        footer p span { color: var(--naranja); }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            header { padding: 20px; } nav { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .section-container { padding: 60px 5%; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">HOME<span>FIT</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">INICIO</a></li>
+                <li><a href="#rutinas">RUTINAS</a></li>
+                <li><a href="#dietas">DIETAS</a></li>
+            </ul>
+        </nav>
+        <div class="menu-box">H</div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div>
+            <h1>TRANSFORMA<br>TU CUERPO</h1>
+            <p>Entrenamientos y nutrición sin complicaciones</p>
+            <a href="#rutinas" class="btn">EMPEZAR AHORA</a>
+        </div>
+    </section>
+
+    <section id="rutinas" class="section-container">
+        <div class="section-header">
+            <h2>RUTINAS DE ENTRENAMIENTO</h2>
+            <p>Ejercicios efectivos para realizar en casa sin equipo costoso</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=1470&auto=format&fit=crop" class="card-img" alt="Full Body Workout">
+                <div class="card-body">
+                    <h3 class="card-title">FULL BODY BÁSICO</h3>
+                    <p class="card-desc">Trabaja todo el cuerpo en una sola sesión. Ideal para ganar condición física general.</p>
+                    <button class="card-btn" onclick="openModal('rutina1')">VER DETALLES</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1470&auto=format&fit=crop" class="card-img" alt="ABS Workout">
+                <div class="card-body">
+                    <h3 class="card-title">CORE DE ACERO</h3>
+                    <p class="card-desc">Enfocada 100% en abdomen y zona lumbar. Define tu "six pack".</p>
+                    <button class="card-btn" onclick="openModal('rutina2')">VER DETALLES</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?q=80&w=1450&auto=format&fit=crop" class="card-img" alt="HIIT Workout">
+                <div class="card-body">
+                    <h3 class="card-title">HIIT QUEMA GRASA</h3>
+                    <p class="card-desc">Cardio de alta intensidad para acelerar el metabolismo y sudar al máximo.</p>
+                    <button class="card-btn" onclick="openModal('rutina3')">VER DETALLES</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=1469&auto=format&fit=crop" class="card-img" alt="Leg Workout">
+                <div class="card-body">
+                    <h3 class="card-title">PIERNA Y GLÚTEO</h3>
+                    <p class="card-desc">Aumenta volumen y fuerza en el tren inferior con ejercicios focalizados.</p>
+                    <button class="card-btn" onclick="openModal('rutina4')">VER DETALLES</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop" class="card-img" alt="Upper Body Workout">
+                <div class="card-body">
+                    <h3 class="card-title">PECHO Y BRAZOS</h3>
+                    <p class="card-desc">Desarrolla fuerza en brazos, pecho y hombros usando tu propio peso.</p>
+                    <button class="card-btn" onclick="openModal('rutina5')">VER DETALLES</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?q=80&w=1470&auto=format&fit=crop" class="card-img" alt="Yoga Relax">
+                <div class="card-body">
+                    <h3 class="card-title">YOGA RELAX</h3>
+                    <p class="card-desc">Mejora tu flexibilidad y recupérate los días de descanso activo.</p>
+                    <button class="card-btn" onclick="openModal('rutina6')">VER DETALLES</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dietas" class="section-container" style="background-color: #161616;">
+        <div class="section-header">
+            <h2>NUTRICIÓN INTELIGENTE</h2>
+            <p>Recetas saludables, fáciles y rápidas</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?q=80&w=1476&auto=format&fit=crop" class="card-img" alt="Desayuno Saludable">
+                <div class="card-body">
+                    <h3 class="card-title">DESAYUNOS FIT</h3>
+                    <p class="card-desc">Empieza el día con energía. Opciones con avena y huevo.</p>
+                    <button class="card-btn" onclick="openModal('dieta1')">VER RECETA</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1480&auto=format&fit=crop" class="card-img" alt="Almuerzo Saludable">
+                <div class="card-body">
+                    <h3 class="card-title">ALMUERZOS FUERTES</h3>
+                    <p class="card-desc">Platos principales equilibrados con proteínas y carbohidratos.</p>
+                    <button class="card-btn" onclick="openModal('dieta2')">VER RECETA</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1470&auto=format&fit=crop" class="card-img" alt="Cena Ligera">
+                <div class="card-body">
+                    <h3 class="card-title">CENAS LIGERAS</h3>
+                    <p class="card-desc">Ideal para antes de dormir. Bajas calorías, alta saciedad.</p>
+                    <button class="card-btn" onclick="openModal('dieta3')">VER RECETA</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?q=80&w=1374&auto=format&fit=crop" class="card-img" alt="Smoothie Verde">
+                <div class="card-body">
+                    <h3 class="card-title">BATIDOS DETOX</h3>
+                    <p class="card-desc">Smoothies verdes y de frutas para limpiar tu organismo.</p>
+                    <button class="card-btn" onclick="openModal('dieta4')">VER RECETA</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?q=80&w=1470&auto=format&fit=crop" class="card-img" alt="Snacks Saludables">
+                <div class="card-body">
+                    <h3 class="card-title">SNACKS SALUDABLES</h3>
+                    <p class="card-desc">Para picar entre horas sin culpa. Frutos secos y frutas.</p>
+                    <button class="card-btn" onclick="openModal('dieta5')">VER RECETA</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1579722820308-d74e571900a9?q=80&w=1470&auto=format&fit=crop" class="card-img" alt="Protein Shake">
+                <div class="card-body">
+                    <h3 class="card-title">POST-ENTRENO</h3>
+                    <p class="card-desc">Recupera tus músculos rápidamente después de entrenar.</p>
+                    <button class="card-btn" onclick="openModal('dieta6')">VER RECETA</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <p>&copy; 2025 HOME<span>FIT</span>. Todos los derechos reservados.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">Diseñado para entrenar donde sea.</p>
+    </footer>
+
+    <div id="infoModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModalBtn()">&times;</span>
+            <div id="modalBody" class="modal-body">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // BASE DE DATOS AMPLIADA
+        const contenido = {
+            // --- RUTINAS ---
+            'rutina1': {
+                titulo: "RUTINA FULL BODY (20 MIN)",
+                html: `
+                    <p>Realiza este circuito 3 veces, descansando 1 min entre rondas.</p>
+                    <ul>
+                        <li><strong>20 Sentadillas:</strong> Baja hasta romper el paralelo.</li>
+                        <li><strong>15 Flexiones:</strong> Pecho al suelo. Usa rodillas si es necesario.</li>
+                        <li><strong>30 Segundos de Plancha:</strong> Cuerpo recto como una tabla.</li>
+                        <li><strong>20 Zancadas:</strong> 10 por pierna.</li>
+                        <li><strong>15 Jumping Jacks:</strong> Eleva pulsaciones.</li>
+                    </ul>
+                    <div class="note">Nota: Mantén un ritmo constante.</div>
+                `
+            },
+            'rutina2': {
+                titulo: "CORE DE ACERO (ABS)",
+                html: `
+                    <p>Enfócate en contraer el abdomen en cada repetición.</p>
+                    <ul>
+                        <li><strong>Crunch clásico:</strong> 3 series de 20 reps.</li>
+                        <li><strong>Elevación de piernas:</strong> 3 series de 15 reps.</li>
+                        <li><strong>Russian Twists:</strong> 3 series de 30 giros.</li>
+                        <li><strong>Plancha lateral:</strong> 30 segundos por lado.</li>
+                    </ul>
+                    <div class="note">Tip: No jales tu cuello con las manos.</div>
+                `
+            },
+            'rutina3': {
+                titulo: "HIIT QUEMA GRASA",
+                html: `
+                    <p>Formato Tabata: 40 seg trabajo / 20 seg descanso.</p>
+                    <ul>
+                        <li><strong>Burpees:</strong> El rey del cardio.</li>
+                        <li><strong>Mountain Climbers:</strong> Rodillas al pecho rápido.</li>
+                        <li><strong>Sentadillas con Salto:</strong> Explosividad al subir.</li>
+                        <li><strong>Skiping Alto:</strong> Corre en tu lugar.</li>
+                    </ul>
+                    <div class="note">Advertencia: Ten agua a la mano, la necesitarás.</div>
+                `
+            },
+            'rutina4': {
+                titulo: "PIERNA Y GLÚTEO",
+                html: `
+                    <p>Construye piernas fuertes sin pesas.</p>
+                    <ul>
+                        <li><strong>Sentadilla Búlgara:</strong> 12 reps por pierna (apoya pie en sofá).</li>
+                        <li><strong>Puente de Glúteo:</strong> 4 series de 15 reps (aprieta arriba 2 seg).</li>
+                        <li><strong>Zancada Lateral:</strong> 10 reps por lado.</li>
+                        <li><strong>Elevación de pantorrilla:</strong> 3 series de 20 reps.</li>
+                    </ul>
+                    <div class="note">Tip: Baja lento (3 segundos) y sube rápido.</div>
+                `
+            },
+            'rutina5': {
+                titulo: "PECHO Y BRAZOS",
+                html: `
+                    <p>Entrenamiento de empuje para tren superior.</p>
+                    <ul>
+                        <li><strong>Flexiones Diamante:</strong> 3 series de 8-12 reps (enfoque tríceps).</li>
+                        <li><strong>Fondos en Silla:</strong> 3 series de 15 reps.</li>
+                        <li><strong>Flexiones con palmada:</strong> (Opcional) Explosividad.</li>
+                        <li><strong>Toque de hombros:</strong> En posición de plancha, 40 toques.</li>
+                        <li><strong>Caminata de manos:</strong> De pie a plancha y volver. 10 veces.</li>
+                    </ul>
+                `
+            },
+            'rutina6': {
+                titulo: "YOGA RELAX & ESTIRAMIENTO",
+                html: `
+                    <p>Ideal para días de descanso o domingos.</p>
+                    <ul>
+                        <li><strong>Perro boca abajo:</strong> Mantén 1 minuto.</li>
+                        <li><strong>Postura del Niño:</strong> Relaja espalda baja 2 minutos.</li>
+                        <li><strong>Gato-Vaca:</strong> 15 repeticiones lentas para la columna.</li>
+                        <li><strong>Estiramiento de Cobra:</strong> Para abdominales y espalda.</li>
+                    </ul>
+                    <div class="note">Respira profundo y lento por la nariz.</div>
+                `
+            },
+
+            // --- DIETAS ---
+            'dieta1': {
+                titulo: "DESAYUNOS FIT",
+                html: `
+                    <ul>
+                        <li><strong>Avena Power:</strong> Avena cocida con agua, canela, nueces y manzana.</li>
+                        <li><strong>Tostadas Proteicas:</strong> Pan integral con aguacate y huevo pochado.</li>
+                        <li><strong>Pancakes de Avena:</strong> 1 huevo, 1 taza avena, 1 plátano (licuar y al sartén).</li>
+                    </ul>
+                `
+            },
+            'dieta2': {
+                titulo: "ALMUERZOS COMPLETOS",
+                html: `
+                    <ul>
+                        <li><strong>Bowl de Pollo:</strong> Arroz integral, pechuga a la plancha, frijoles negros y pico de gallo.</li>
+                        <li><strong>Pasta con Atún:</strong> Pasta integral fría con atún, maíz y aceitunas.</li>
+                        <li><strong>Wrap de Pavo:</strong> Tortilla integral, rebanadas de pavo, espinaca y hummus.</li>
+                    </ul>
+                `
+            },
+            'dieta3': {
+                titulo: "CENAS LIGERAS",
+                html: `
+                    <ul>
+                        <li><strong>Ensalada Griega:</strong> Pepino, tomate, queso feta, aceitunas y orégano.</li>
+                        <li><strong>Omelette de Verduras:</strong> 2 claras + 1 huevo con espinacas y champiñones.</li>
+                        <li><strong>Crema de Calabaza:</strong> Calabaza hervida y licuada con un toque de jengibre.</li>
+                    </ul>
+                `
+            },
+            'dieta4': {
+                titulo: "BATIDOS DETOX",
+                html: `
+                    <ul>
+                        <li><strong>El Verde:</strong> Espinaca, pepino, manzana verde, limón y agua.</li>
+                        <li><strong>Energía Roja:</strong> Betabel (remolacha), zanahoria y naranja.</li>
+                        <li><strong>Tropical:</strong> Piña, apio y agua de coco.</li>
+                    </ul>
+                    <div class="note">Tómalos recién hechos para aprovechar las vitaminas.</div>
+                `
+            },
+            'dieta5': {
+                titulo: "SNACKS SALUDABLES",
+                html: `
+                    <ul>
+                        <li><strong>Yogurt Griego:</strong> Con un puñado de frutos rojos.</li>
+                        <li><strong>Manzana con Crema de Maní:</strong> Una combinación perfecta.</li>
+                        <li><strong>Palomitas caseras:</strong> Hechas en olla con poco aceite y sal.</li>
+                        <li><strong>Huevos duros:</strong> 2 huevos cocidos (fácil de transportar).</li>
+                    </ul>
+                `
+            },
+            'dieta6': {
+                titulo: "COMIDAS POST-ENTRENO",
+                html: `
+                    <p>Comer 30-60 min después de entrenar ayuda a recuperar.</p>
+                    <ul>
+                        <li><strong>Batido de Proteína:</strong> Scoop de proteína o leche con plátano.</li>
+                        <li><strong>Sándwich de Atún:</strong> Pan integral y atún en agua.</li>
+                        <li><strong>Arroz con Pollo:</strong> La vieja confiable (carbohidrato + proteína).</li>
+                    </ul>
+                    <div class="note">La hidratación también es clave aquí.</div>
+                `
+            }
+        };
+
+        // LÓGICA DEL MODAL
+        function openModal(id) {
+            const data = contenido[id];
+            const modalBody = document.getElementById('modalBody');
+            if (data) {
+                modalBody.innerHTML = `<h3>${data.titulo}</h3>${data.html}`;
+                document.getElementById('infoModal').style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModalBtn() {
+            document.getElementById('infoModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModal(event) {
+            if (event.target.id === 'infoModal') {
+                closeModalBtn();
+            }
+        }
+    </script>
+
+</body>
+</html>
